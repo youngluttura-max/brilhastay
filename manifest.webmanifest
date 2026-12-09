@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "BrilhaStay — Limpeza de Airbnb",
+  "short_name": "BrilhaStay",
+  "description": "Controle de limpezas, serviços e recebimentos.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101211",
+  "theme_color": "#101211",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
+
