@@ -50,3 +50,7 @@ test('identificadores e categorias padrão são estáveis e incluídos no modelo
  const s=C.emptyStore();assert.equal(s.version,2);assert.ok(s.categories.some(x=>x.name==='Transporte'));assert.ok(s.categories.some(x=>x.name==='Outros'))
 });
 
+test('serviço antigo não confirmado não vira cobrança pendente automaticamente',()=>{
+ const [x]=C.migrateLegacy([raw()],C.DEFAULT_RATES);const s=C.summarize([x],[],range);assert.equal(s.billed,5000);assert.equal(s.pending,0);assert.equal(C.paymentStatus(x),'unreported');
+});
+
