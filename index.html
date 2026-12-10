@@ -60,8 +60,8 @@ if(pageNo===0){const boxes=[[36,160,164,69],[215,160,164,69],[394,160,164,69]];b
 else {txt(38,170,'DETALHAMENTO DOS SERVICOS · CONTINUACAO',10,plum,true);txt(38,186,'Proprietario: '+owner+' · '+monthFmt(month),8,muted,false)}
 };
 const header=(y)=>{rect(34,y,527,34,plum);const cols=[[41,'DATA'],[101,'APARTAMENTO'],[181,'PROPRIETARIO'],[266,'TIPO'],[321,'VALOR DEVIDO'],[406,'PARTE CRISTIANE'],[503,'COLAB.']];cols.forEach(c=>txt(c[0],y+21,c[1],6.2,white,true));return y+34};
-const maxRows=24;let page=0,y=page===0?286:198,rowStart=0;beginPage(page);y=header(y);
-for(let i=0;i<items.length;i++){if(i>rowStart&&i-rowStart>=maxRows){pages.push(commands.join('\n'));page++;beginPage(page);y=header(198);rowStart=i}
+const maxRows=16;let page=0,y=page===0?286:198,rowStart=0;beginPage(page);y=header(y);
+for(let i=0;i<items.length;i++){if(i>rowStart&&i-rowStart>=maxRows){pages.push(commands.join('\n'));page++;beginPage(page);y=header(198);rowStart=i;maxRows=19}
 const x=items[i],ry=y+19;if((i-rowStart)%2===1)rect(34,y,527,25,pale);
 line(34,y+25,561,y+25,rose,.45);
 txt(41,ry,dateFmt(x.date),7,ink,false);txt(101,ry,String(x.unit).slice(0,14),7,ink,true);txt(181,ry,String(owner).slice(0,14),7,ink,false);txt(266,ry,String(x.type).slice(0,9),7,ink,false);txt(321,ry,money(gross(x)),7,plum,true);txt(406,ry,money(received(x)),7,pink,true);txt(503,ry,x.split?'Sim':'Nao',7,ink,false);y+=25}
