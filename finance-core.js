@@ -60,7 +60,7 @@ export function summarize(entries, expenses, range, today=isoToday()) {
   const paidHistory=entries.flatMap(x=>(x.payment?.history||[]).filter(p=>within(p.date,range)).map(p=>({service:x,movement:p})));
   const receivedGross=paidHistory.reduce((n,x)=>n+Math.max(0,Number(x.movement.amountCents)||0),0);
   const received=paidHistory.reduce((n,x)=>n+(serviceGross(x.service)?Math.round(serviceShare(x.service)*(Number(x.movement.amountCents)||0)/serviceGross(x.service)):0),0);
-  const pending=services.reduce((n,x)=>n+Math.round(serviceShare(x)*serviceBalance(x)/Math.max(1,serviceGross(x))),0);
+  const pending=services.filter(x=>paymentStatus(x,today)!=='unreported').reduce((n,x)=>n+Math.round(serviceShare(x)*serviceBalance(x)/Math.max(1,serviceGross(x))),0);
   const expensesTotal=ex.reduce((n,x)=>n+expenseCents(x),0);
   const expensesPaid=expenses.filter(x=>within(x.date,range)&&x.paid!==false).reduce((n,x)=>n+expenseCents(x),0);
   const late=services.filter(x=>paymentStatus(x,today)==='overdue').reduce((n,x)=>n+serviceBalance(x),0);
