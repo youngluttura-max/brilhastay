@@ -1,22 +1,25 @@
-BRILLASTAY — APP DE LIMPEZA DE AIRBNB
+# BrilhaStay
 
-ARQUIVOS DO APP
-- index.html: tela, registros e relatórios
-- manifest.webmanifest: nome, ícone e instalação
-- sw.js: funcionamento offline (cache v2)
-- icon.svg: ícone de casa com brilho
+Controle local de limpezas e finanças. Instala como PWA e funciona offline para os dados e relatórios locais; compartilhar cobranças por WhatsApp requer internet.
 
-RECURSOS
-- Registre data, apartamento, proprietário e Flat/Suíte.
-- O apartamento é convertido para maiúsculas.
-- Valores iniciais: Flat R$ 50,00 e Suíte R$ 40,00. Ajustes afetam novos registros; valores antigos permanecem.
-- O acumulado pessoal é calculado por mês e considera a metade do valor nos serviços em colaboração.
-- Cada proprietário tem total devido no dia e no mês, com detalhes dos serviços.
-- Baixe a planilha CSV de cada proprietário, que pode ser aberta no Excel.
+## Arquivos
 
-INSTALAÇÃO NO CELULAR
-Publique os arquivos em um site HTTPS, abra o endereço no celular e escolha Instalar app ou Adicionar à Tela de Início no menu do navegador.
+- index.html: interface principal e histórico legado.
+- app.js: abas de serviços, pagamentos, financeiro, despesas, cobranças, relatórios e configurações.
+- finance-core.js: migração, valores em centavos, status, cálculos, recorrências e validação do backup.
+- manifest.webmanifest, icon.svg e sw.js: PWA, identidade visual e cache offline.
+- tests/finance-core.test.mjs: testes automatizados do núcleo.
 
-PERFIS E DADOS
-O nome conectado é um perfil local neste aparelho, sem senha. Os registros e preços ficam neste navegador e não são sincronizados entre celulares. Login seguro e sincronização entre aparelhos exigem um servidor e banco de dados.
+## Dados e migração
 
+Os dados antigos continuam na chave localStorage cris-limpezas-v1. Na primeira inicialização do esquema 2, o app guarda uma cópia desse valor e das tarifas antes de migrar; serviços antigos sem pagamento recebem o status Não informado. Os valores históricos existentes são mantidos em centavos e tarifas atuais só são usadas para serviços novos ou registros legados sem preço.
+
+Os dados continuam no navegador/aparelho e não sincronizam entre dispositivos. Baixe um backup JSON antes de trocar de celular. Restaurar exige confirmação.
+
+## Testes
+
+Com Node.js instalado, execute node --test dentro da pasta BrilhaStay. O app não depende de serviços pagos ou bibliotecas externas de gráficos.
+
+## Publicação
+
+Envie os arquivos da pasta para a raiz do branch publicado pelo GitHub Pages. O service worker usa cache versionado e inclui os dois módulos JavaScript; atualizar o cache baixa os módulos novos sem apagar localStorage.
