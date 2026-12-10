@@ -1,4 +1,4 @@
-import * as C from './finance-core.js';
+import * as C from './finance-core.js?v=9';
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],bridge=window.BrilhaStayBridge;
 if(!bridge)return;
