@@ -1,4 +1,4 @@
-import * as C from './finance-core.js?v=20';
+import * as C from './finance-core.js?v=21';
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],bridge=window.BrilhaStayBridge;
 if(!bridge)return;
@@ -66,7 +66,9 @@ function refresh(){renderServices();renderFinance();renderExpenses();renderRepor
 function initAssistant(){
 const logo=$('.brandmark');logo.setAttribute('role','button');logo.setAttribute('tabindex','0');logo.setAttribute('aria-label','Abrir assistente BrilhaCris');logo.title='Abrir assistente BrilhaCris';
 const box=document.createElement('section');box.className='assistant';box.id='brilhaAssistant';box.setAttribute('aria-label','Assistente BrilhaCris');box.innerHTML='<div class="assistant-head"><span>✦ Assistente BrilhaCris</span><button type="button" aria-label="Fechar assistente">×</button></div><div class="assistant-log" id="assistantLog" aria-live="polite"></div>';document.body.append(box);
+const scrollStyle=document.createElement('style');scrollStyle.textContent='@media(max-width:700px){.assistant{top:max(8px,env(safe-area-inset-top));bottom:calc(82px + env(safe-area-inset-bottom));max-height:none;overflow-y:auto;overscroll-behavior:contain}.assistant-head{position:sticky;top:0;z-index:3;flex:0 0 auto}.assistant-log{flex:0 0 auto;min-height:0;max-height:none;overflow:visible}.assistant-options,.assistant-pad,.assistant-picker{max-height:none;overflow:visible}}';document.head.append(scrollStyle);
 const log=$('#assistantLog'),say=text=>{const m=document.createElement('div');m.className='assistant-msg';m.textContent=text;log.append(m);log.scrollTop=log.scrollHeight},clearControls=()=>log.querySelectorAll('.assistant-options,.assistant-pad,.assistant-picker').forEach(x=>x.remove()),close=()=>box.classList.remove('open'),showTab=name=>{const b=$('.bnav button[data-tab="'+name+'"]');if(b)b.click();close()},monthServices=()=>db.entries.filter(x=>x.date.startsWith(today.slice(0,7)));
+const chatObserver=new MutationObserver(()=>requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;if(matchMedia('(max-width:700px)').matches)box.scrollTop=box.scrollHeight}));chatObserver.observe(log,{childList:true,subtree:true});
 const choices=(title,items,back=true)=>{say(title);const wrap=document.createElement('div');wrap.className='assistant-options';items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='assistant-choice'+(item.primary?' primary':'');b.textContent=item.label;b.onclick=()=>{clearControls();item.run()};wrap.append(b)});if(back){const b=document.createElement('button');b.type='button';b.className='assistant-choice assistant-back';b.textContent='← Voltar ao menu';b.onclick=()=>{clearControls();menu()};wrap.append(b)}log.append(wrap);log.scrollTop=log.scrollHeight};
 const opts=(rows)=>rows.map(x=>({label:x[0],run:x[1]})),go=(tab)=>()=>showTab(tab),owners=()=>[...new Set([...Object.keys(db.owners),'Ana','Eduardo','Aline',...db.entries.map(x=>x.owner).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 let flow=null;
