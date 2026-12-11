@@ -43,7 +43,7 @@ $('owner').addEventListener('change',()=>{$('otherWrap').hidden=$('owner').value
 $('unit').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toLocaleUpperCase('pt-BR');try{e.target.setSelectionRange(pos,pos)}catch{}});
 const saveRates=()=>{rates.flat=Math.max(0,Number($('flatPrice').value)||0);rates.suite=Math.max(0,Number($('suitePrice').value)||0);localStorage.setItem(RATE_KEY,JSON.stringify(rates))};$('flatPrice').addEventListener('change',saveRates);$('suitePrice').addEventListener('change',saveRates);
 $('date').addEventListener('change',()=>{selected=$('date').value||iso(today);$('monthFilter').value=selected.slice(0,7);render()});$('monthFilter').addEventListener('change',render);
-let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('installBtn').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else{$('toast').textContent='Para instalar, abra o menu do navegador e escolha “Adicionar à tela inicial”.';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3600)}});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20').catch(()=>{}));$('split').addEventListener('change',()=>{$('partnerWrap').hidden=!$('split').checked});
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('installBtn').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else{$('toast').textContent='Para instalar, abra o menu do navegador e escolha “Adicionar à tela inicial”.';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3600)}});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=21').catch(()=>{}));$('split').addEventListener('change',()=>{$('partnerWrap').hidden=!$('split').checked});
 $('entryForm').addEventListener('submit',e=>{e.preventDefault();saveRates();const date=$('date').value,unit=$('unit').value.trim().toLocaleUpperCase('pt-BR'),type=$('type').value,owner=$('owner').value==='outro'?$('otherOwner').value.trim():$('owner').value;if(!date||!unit||!owner)return;entries.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date,unit,type,owner,price:type==='Flat'?rates.flat:rates.suite,split:$('split').checked,partner:$('partner').value.trim()});localStorage.setItem(KEY,JSON.stringify(entries));selected=date;$('unit').value='';$('split').checked=false;$('partner').value='';$('partnerWrap').hidden=true;if($('owner').value==='outro'){$('owner').value='Ana';$('otherOwner').value='';$('otherOwner').required=false;$('otherWrap').hidden=true}render();const t=$('toast');t.textContent='Limpeza adicionada com sucesso';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)});
 function exportOwner(owner,month){
 const items=entries.filter(x=>x.owner===owner&&x.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date));
@@ -78,7 +78,7 @@ function render(){const month=$('monthFilter').value||selected.slice(0,7),day=en
 window.BrilhaStayBridge={getEntries:()=>entries,replaceEntries:value=>{entries=value;localStorage.setItem(KEY,JSON.stringify(entries));render()}};
 render();
 })();</script>
-<script type="module" src="./app.js?v=20"></script>
+<script type="module" src="./app.js?v=21"></script>
 </body></html>
 
 
