@@ -58,3 +58,7 @@ test('migração do esquema 2 para 3 mantém serviços e não decora apartamento
  const legacy={...C.emptyStore(),version:2,entries:[C.normalizeService(raw({price:47}),C.DEFAULT_RATES,false)],expenses:[{id:'e1',date:'2026-12-02',description:'Ônibus',amountCents:900}],apartmentTypes:undefined};const migrated=C.migrateStore(legacy);assert.equal(migrated.version,3);assert.equal(migrated.entries[0].priceCents,4700);assert.equal(migrated.expenses[0].amountCents,900);assert.deepEqual(migrated.apartmentTypes,{});
 });
 
+test('tipos memorizados permanecem separados por proprietário e normalizados',()=>{
+ const store=C.emptyStore();store.apartmentTypes={'Ana| 204 b ':'Suíte','Eduardo|204B':'Flat','apartamento-sem-consentimento':'Suite'};const m=C.migrateStore(store);assert.deepEqual(m.apartmentTypes,{'ana|204B':'Suíte','eduardo|204B':'Flat'});
+});
+
