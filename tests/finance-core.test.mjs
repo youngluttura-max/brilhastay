@@ -44,13 +44,17 @@ test('recorrência gera datas únicas até o horizonte e não duplica lançament
  C.ensureRecurring(db,new Date('2026-12-02T12:00:00'));const n=db.expenses.length;C.ensureRecurring(db,new Date('2026-12-02T12:00:00'));assert.equal(db.expenses.length,n);assert.ok(n>0)
 });
 test('backup JSON passa por validação e formato inválido é rejeitado',()=>{
- const db=C.emptyStore(),parsed=C.parseBackup(C.makeBackup(db));assert.equal(parsed.version,2);assert.throws(()=>C.parseBackup('{"version":1}'))
+ const db=C.emptyStore(),parsed=C.parseBackup(C.makeBackup(db));assert.equal(parsed.version,3);assert.throws(()=>C.parseBackup('{"version":1}'))
 });
 test('identificadores e categorias padrão são estáveis e incluídos no modelo',()=>{
- const s=C.emptyStore();assert.equal(s.version,2);assert.ok(s.categories.some(x=>x.name==='Transporte'));assert.ok(s.categories.some(x=>x.name==='Outros'))
+ const s=C.emptyStore();assert.equal(s.version,3);assert.ok(s.categories.some(x=>x.name==='Transporte'));assert.ok(s.categories.some(x=>x.name==='Outros'))
 });
 
 test('serviço antigo não confirmado não vira cobrança pendente automaticamente',()=>{
  const [x]=C.migrateLegacy([raw()],C.DEFAULT_RATES);const s=C.summarize([x],[],range);assert.equal(s.billed,5000);assert.equal(s.pending,0);assert.equal(C.paymentStatus(x),'unreported');
+});
+
+test('migração do esquema 2 para 3 mantém serviços e não decora apartamentos sem autorização',()=>{
+ const legacy={...C.emptyStore(),version:2,entries:[C.normalizeService(raw({price:47}),C.DEFAULT_RATES,false)],expenses:[{id:'e1',date:'2026-12-02',description:'Ônibus',amountCents:900}],apartmentTypes:undefined};const migrated=C.migrateStore(legacy);assert.equal(migrated.version,3);assert.equal(migrated.entries[0].priceCents,4700);assert.equal(migrated.expenses[0].amountCents,900);assert.deepEqual(migrated.apartmentTypes,{});
 });
 
