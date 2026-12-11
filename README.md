@@ -1,4 +1,4 @@
-# BrilhaCris
+# CaprichaCris (C&C)
 
 Controle local de limpezas e finanças. Instala como PWA e funciona offline para os dados e relatórios locais; compartilhar cobranças por WhatsApp requer internet.
 
@@ -7,7 +7,7 @@ Controle local de limpezas e finanças. Instala como PWA e funciona offline para
 - index.html: interface principal e histórico legado.
 - app.js: abas de serviços, pagamentos, financeiro, despesas, cobranças, relatórios e configurações.
 - finance-core.js: migração, valores em centavos, status, cálculos, recorrências e validação do backup.
-- manifest.webmanifest, icon.svg e sw.js: PWA, identidade visual e cache offline.
+- manifest.webmanifest, icon.svg, icon-192.png, icon-512.png, icon-maskable-192.png, icon-maskable-512.png, brand-theme.css e sw.js: PWA, identidade visual e cache offline.
 - tests/finance-core.test.mjs: testes automatizados do núcleo.
 
 ## Dados e migração
