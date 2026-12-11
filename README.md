@@ -12,7 +12,7 @@ Controle local de limpezas e finanças. Instala como PWA e funciona offline para
 
 ## Dados e migração
 
-Os dados antigos continuam na chave localStorage cris-limpezas-v1. Na primeira inicialização do esquema 2, o app guarda uma cópia desse valor e das tarifas antes de migrar; serviços antigos sem pagamento recebem o status Não informado. Os valores históricos existentes são mantidos em centavos e tarifas atuais só são usadas para serviços novos ou registros legados sem preço.
+Os dados antigos continuam na chave localStorage cris-limpezas-v1. Na primeira inicialização do esquema 3, o app guarda uma cópia do armazenamento anterior antes de migrar; serviços antigos sem pagamento recebem o status Não informado. Os valores históricos existentes são mantidos em centavos e tarifas atuais só são usadas para serviços novos ou registros legados sem preço. Apartamentos só são memorizados após confirmação, separados pelo nome do proprietário para evitar confusão entre unidades com a mesma numeração.
 
 Os dados continuam no navegador/aparelho e não sincronizam entre dispositivos. Baixe um backup JSON antes de trocar de celular. Restaurar exige confirmação.
 
