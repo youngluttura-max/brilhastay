@@ -1,4 +1,4 @@
-# BrilhaStay
+# BrilhaCris
 
 Controle local de limpezas e finanças. Instala como PWA e funciona offline para os dados e relatórios locais; compartilhar cobranças por WhatsApp requer internet.
 
@@ -18,7 +18,7 @@ Os dados continuam no navegador/aparelho e não sincronizam entre dispositivos. 
 
 ## Testes
 
-Com Node.js instalado, execute node --test dentro da pasta BrilhaStay. O app não depende de serviços pagos ou bibliotecas externas de gráficos.
+Com Node.js instalado, execute node --test dentro da pasta do projeto. O app não depende de serviços pagos ou bibliotecas externas de gráficos.
 
 ## Publicação
 
