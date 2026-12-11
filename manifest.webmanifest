@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "BrilhaStay — Limpeza de Airbnb",
-  "short_name": "BrilhaStay",
+  "name": "BrilhaCris — Limpeza de Airbnb",
+  "short_name": "BrilhaCris",
   "description": "Controle de limpezas, serviços e recebimentos.",
   "lang": "pt-BR",
   "start_url": "./index.html",
@@ -14,4 +14,5 @@
     {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
   ]
 }
+
 
